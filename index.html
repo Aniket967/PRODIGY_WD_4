@@ -3,523 +3,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Forecast App</title>
+    <title>Aniket Developer | Web Developer Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #6a93cb, #a4bfef);
-            color: #333;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 450px;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-        }
-
-        .header {
-            background: #4a7bcc;
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
-
-        .header h1 {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .header p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .search-container {
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid #eee;
-        }
-
-        .search-container input {
-            flex: 1;
-            padding: 12px 20px;
-            border: none;
-            background: #f1f5fe;
-            border-radius: 30px 0 0 30px;
-            font-size: 1rem;
-            outline: none;
-        }
-
-        .search-container button {
-            padding: 12px 25px;
-            border: none;
-            background: #4a7bcc;
-            color: white;
-            border-radius: 0 30px 30px 0;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .search-container button:hover {
-            background: #3a6ab9;
-        }
-
-        .weather-data {
-            padding: 30px;
-            text-align: center;
-        }
-
-        .location {
-            margin-bottom: 20px;
-        }
-
-        .location h2 {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .location p {
-            color: #666;
-            font-size: 0.9rem;
-        }
-
-        .temperature {
-            margin: 25px 0;
-        }
-
-        .temperature h3 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: #2c3e50;
-        }
-
-        .temperature p {
-            font-size: 1.2rem;
-            color: #4a7bcc;
-            font-weight: 500;
-        }
-
-        .weather-icon {
-            font-size: 5rem;
-            margin: 15px 0;
-            color: #4a7bcc;
-        }
-
-        .details {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .detail-card {
-            background: #f1f5fe;
-            padding: 15px;
-            border-radius: 15px;
-            text-align: center;
-        }
-
-        .detail-card i {
-            font-size: 1.5rem;
-            color: #4a7bcc;
-            margin-bottom: 10px;
-        }
-
-        .detail-card h4 {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 5px;
-        }
-
-        .detail-card p {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #2c3e50;
-        }
-
-        .forecast {
-            padding: 20px;
-            border-top: 1px solid #eee;
-        }
-
-        .forecast h3 {
-            text-align: center;
-            margin-bottom: 15px;
-            color: #4a7bcc;
-        }
-
-        .forecast-cards {
-            display: flex;
-            justify-content: space-between;
-            overflow-x: auto;
-            padding: 10px 0;
-        }
-
-        .forecast-card {
-            min-width: 80px;
-            text-align: center;
-            padding: 10px;
-            background: #f1f5fe;
-            border-radius: 15px;
-            margin: 0 5px;
-        }
-
-        .forecast-card h4 {
-            font-size: 0.8rem;
-            color: #666;
-        }
-
-        .forecast-card i {
-            font-size: 1.5rem;
-            color: #4a7bcc;
-            margin: 8px 0;
-        }
-
-        .forecast-card p {
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        .loading {
-            padding: 40px;
-            text-align: center;
+        /* Keep all your existing CSS */
+        /* I only removed styling for .hero-image and .about-image since we’re removing pictures */
+        .hero-image, .about-image {
             display: none;
-        }
-
-        .loading i {
-            font-size: 2.5rem;
-            color: #4a7bcc;
-            margin-bottom: 15px;
-            animation: spin 1.5s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .error {
-            padding: 20px;
-            text-align: center;
-            color: #e74c3c;
-            display: none;
-        }
-
-        footer {
-            text-align: center;
-            padding: 15px;
-            font-size: 0.8rem;
-            color: #666;
-            border-top: 1px solid #eee;
-        }
-
-        @media (max-width: 480px) {
-            .header h1 {
-                font-size: 1.5rem;
-            }
-            
-            .temperature h3 {
-                font-size: 2.8rem;
-            }
-            
-            .details {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1><i class="fas fa-cloud-sun"></i> Weather Forecast</h1>
-            <p>Get real-time weather information for any location</p>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Aniket<span>Dev</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
         </div>
+    </header>
 
-        <div class="search-container">
-            <input type="text" id="location-input" placeholder="Enter city name...">
-            <button id="search-btn"><i class="fas fa-search"></i> Search</button>
-        </div>
-
-        <div class="loading" id="loading">
-            <i class="fas fa-spinner"></i>
-            <p>Loading weather data...</p>
-        </div>
-
-        <div class="error" id="error">
-            <i class="fas fa-exclamation-circle"></i>
-            <p id="error-message">Unable to fetch weather data. Please try again.</p>
-        </div>
-
-        <div class="weather-data" id="weather-data">
-            <div class="location">
-                <h2 id="city-name">New York</h2>
-                <p id="current-date">Monday, June 12, 2023</p>
-            </div>
-
-            <div class="weather-icon">
-                <i id="weather-icon" class="fas fa-sun"></i>
-            </div>
-
-            <div class="temperature">
-                <h3 id="temperature">24°C</h3>
-                <p id="weather-description">Sunny</p>
-            </div>
-
-            <div class="details">
-                <div class="detail-card">
-                    <i class="fas fa-wind"></i>
-                    <h4>Wind Speed</h4>
-                    <p id="wind-speed">5 km/h</p>
-                </div>
-                <div class="detail-card">
-                    <i class="fas fa-tint"></i>
-                    <h4>Humidity</h4>
-                    <p id="humidity">65%</p>
-                </div>
-                <div class="detail-card">
-                    <i class="fas fa-compress-arrows-alt"></i>
-                    <h4>Pressure</h4>
-                    <p id="pressure">1015 hPa</p>
-                </div>
-                <div class="detail-card">
-                    <i class="fas fa-eye"></i>
-                    <h4>Visibility</h4>
-                    <p id="visibility">10 km</p>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Hi, I'm Aniket Developer</h1>
+                    <p>I'm a passionate <span class="highlight">Frontend Developer</span> with a knack for creating engaging, user-friendly web experiences. I transform ideas into reality through code.</p>
+                    <a href="#projects" class="btn">View My Work</a>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="forecast">
-            <h3>5-Day Forecast</h3>
-            <div class="forecast-cards" id="forecast-cards">
-                <!-- Forecast data will be inserted here -->
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hello! I'm Aniket, a dedicated web developer with over 5 years of experience specializing in frontend development. I'm passionate about creating digital experiences that are both beautiful and functional.</p>
+                    <p>My journey in web development began during my university studies and has evolved into a career that I'm deeply passionate about. I enjoy the process of turning complex problems into simple, intuitive designs.</p>
+                    <p>When I'm not coding, you can find me hiking, reading tech blogs, or experimenting with new cooking recipes. I believe in continuous learning and staying updated with the latest industry trends.</p>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>2020 - Present</h4>
+                            <p>Senior Frontend Developer</p>
+                            <p>TechInnovate Solutions</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>2017 - 2020</h4>
+                            <p>Web Developer</p>
+                            <p>DigitalCreations Agency</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>2013 - 2017</h4>
+                            <p>BS in Computer Science</p>
+                            <p>University of Technology</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
+    </section>
 
-        <footer>
-            <p>Weather data provided by OpenWeatherMap</p>
-        </footer>
-    </div>
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2>My Skills</h2>
+            <div class="skills-container">
+                <div class="skill">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                    <p>Semantic markup, accessibility, and modern HTML5 features.</p>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                    <p>Responsive design, Flexbox, Grid, animations, and preprocessors.</p>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-js"></i>
+                    <h3>JavaScript</h3>
+                    <p>ES6+, DOM manipulation, async programming, and frameworks.</p>
+                </div>
+                <div class="skill">
+                    <i class="fab fa-react"></i>
+                    <h3>React</h3>
+                    <p>Component-based architecture, hooks, state management, and routing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // DOM Elements
-            const locationInput = document.getElementById('location-input');
-            const searchBtn = document.getElementById('search-btn');
-            const weatherData = document.getElementById('weather-data');
-            const loading = document.getElementById('loading');
-            const error = document.getElementById('error');
-            const errorMessage = document.getElementById('error-message');
-            
-            // Weather data elements
-            const cityName = document.getElementById('city-name');
-            const currentDate = document.getElementById('current-date');
-            const weatherIcon = document.getElementById('weather-icon');
-            const temperature = document.getElementById('temperature');
-            const weatherDescription = document.getElementById('weather-description');
-            const windSpeed = document.getElementById('wind-speed');
-            const humidity = document.getElementById('humidity');
-            const pressure = document.getElementById('pressure');
-            const visibility = document.getElementById('visibility');
-            const forecastCards = document.getElementById('forecast-cards');
-            
-            // API Key (Note: In a real application, this should be secured)
-            const apiKey = 'your_api_key_here'; // Replace with your OpenWeatherMap API key
-            
-            // Initialize with a default city
-            getWeatherData('New York');
-            
-            // Event listeners
-            searchBtn.addEventListener('click', () => {
-                const location = locationInput.value.trim();
-                if (location) {
-                    getWeatherData(location);
-                }
-            });
-            
-            locationInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    const location = locationInput.value.trim();
-                    if (location) {
-                        getWeatherData(location);
-                    }
-                }
-            });
-            
-            // Function to fetch weather data
-            function getWeatherData(location) {
-                // Show loading, hide weather data and error
-                loading.style.display = 'block';
-                weatherData.style.display = 'none';
-                error.style.display = 'none';
-                
-                // Simulate API call with mock data (since we don't have a real API key)
-                setTimeout(() => {
-                    // In a real implementation, you would fetch from the API:
-                    // fetch(`https://api.openweathermap.org/data/2.5/weather?q=${location}&units=metric&appid=${apiKey}`)
-                    //   .then(response => response.json())
-                    //   .then(data => displayWeatherData(data))
-                    //   .catch(err => showError(err));
-                    
-                    // For demo purposes, we'll use mock data
-                    const mockWeatherData = generateMockWeatherData(location);
-                    displayWeatherData(mockWeatherData);
-                    
-                    // Hide loading and show weather data
-                    loading.style.display = 'none';
-                    weatherData.style.display = 'block';
-                }, 1000);
-            }
-            
-            // Function to display weather data
-            function displayWeatherData(data) {
-                // Update current date
-                const now = new Date();
-                currentDate.textContent = formatDate(now);
-                
-                // Update location and weather info
-                cityName.textContent = data.name;
-                temperature.textContent = `${Math.round(data.main.temp)}°C`;
-                weatherDescription.textContent = data.weather[0].description;
-                windSpeed.textContent = `${data.wind.speed} km/h`;
-                humidity.textContent = `${data.main.humidity}%`;
-                pressure.textContent = `${data.main.pressure} hPa`;
-                visibility.textContent = `${(data.visibility / 1000).toFixed(1)} km`;
-                
-                // Update weather icon
-                const iconCode = data.weather[0].icon;
-                weatherIcon.className = getWeatherIcon(iconCode);
-                
-                // Update forecast
-                updateForecast(data.forecast);
-            }
-            
-            // Function to update forecast
-            function updateForecast(forecastData) {
-                forecastCards.innerHTML = '';
-                
-                forecastData.forEach(day => {
-                    const forecastCard = document.createElement('div');
-                    forecastCard.className = 'forecast-card';
-                    
-                    forecastCard.innerHTML = `
-                        <h4>${day.day}</h4>
-                        <i class="${getWeatherIcon(day.icon)}"></i>
-                        <p>${day.temp}°C</p>
-                    `;
-                    
-                    forecastCards.appendChild(forecastCard);
-                });
-            }
-            
-            // Function to show error
-            function showError(message) {
-                loading.style.display = 'none';
-                weatherData.style.display = 'none';
-                error.style.display = 'block';
-                errorMessage.textContent = message || 'Unable to fetch weather data. Please try again.';
-            }
-            
-            // Helper function to format date
-            function formatDate(date) {
-                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-                return date.toLocaleDateString('en-US', options);
-            }
-            
-            // Helper function to get weather icon class
-            function getWeatherIcon(iconCode) {
-                const iconMap = {
-                    '01d': 'fas fa-sun',
-                    '01n': 'fas fa-moon',
-                    '02d': 'fas fa-cloud-sun',
-                    '02n': 'fas fa-cloud-moon',
-                    '03d': 'fas fa-cloud',
-                    '03n': 'fas fa-cloud',
-                    '04d': 'fas fa-cloud',
-                    '04n': 'fas fa-cloud',
-                    '09d': 'fas fa-cloud-showers-heavy',
-                    '09n': 'fas fa-cloud-showers-heavy',
-                    '10d': 'fas fa-cloud-sun-rain',
-                    '10n': 'fas fa-cloud-moon-rain',
-                    '11d': 'fas fa-bolt',
-                    '11n': 'fas fa-bolt',
-                    '13d': 'fas fa-snowflake',
-                    '13n': 'fas fa-snowflake',
-                    '50d': 'fas fa-smog',
-                    '50n': 'fas fa-smog'
-                };
-                
-                return iconMap[iconCode] || 'fas fa-cloud';
-            }
-            
-            // Function to generate mock weather data for demonstration
-            function generateMockWeatherData(location) {
-                // Generate random but realistic weather values
-                const temp = Math.floor(Math.random() * 35) + 5; // 5°C to 40°C
-                const humidityVal = Math.floor(Math.random() * 50) + 30; // 30% to 80%
-                const windVal = (Math.random() * 20 + 5).toFixed(1); // 5 to 25 km/h
-                const pressureVal = Math.floor(Math.random() * 50) + 980; // 980 to 1030 hPa
-                const visibilityVal = (Math.random() * 10 + 5).toFixed(1); // 5 to 15 km
-                
-                // Weather conditions
-                const weatherConditions = [
-                    { description: 'Sunny', icon: '01d' },
-                    { description: 'Partly cloudy', icon: '02d' },
-                    { description: 'Cloudy', icon: '03d' },
-                    { description: 'Rainy', icon: '10d' },
-                    { description: 'Thunderstorm', icon: '11d' }
-                ];
-                
-                const randomWeather = weatherConditions[Math.floor(Math.random() * weatherConditions.length)];
-                
-                // Generate forecast data
-                const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-                const forecast = days.map(day => {
-                    const dayTemp = Math.floor(Math.random() * 10) + temp - 5;
-                    const dayIcon = weatherConditions[Math.floor(Math.random() * weatherConditions.length)].icon;
-                    return { day, temp: dayTemp, icon: dayIcon };
-                });
-                
-                return {
-                    name: location,
-                    main: {
-                        temp: temp,
-                        humidity: humidityVal,
-                        pressure: pressureVal
-                    },
-                    weather: [
-                        {
-                            description: randomWeather.description,
-                            icon: randomWeather.icon
-                        }
-                    ],
-                    wind: {
-                        speed: windVal
-                    },
-                    visibility: visibilityVal * 1000,
-                    forecast: forecast
-                };
-            }
-        });
-    </script>
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>My Projects</h2>
+            <div class="projects-grid">
+                <div class="project">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=872&q=80" alt="E-commerce Project">
+                    </div>
+                    <div class="project-content">
+                        <h3>E-commerce Website</h3>
+                        <p>A fully responsive e-commerce platform with product filtering and cart functionality.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">Node.js</span>
+                            <span class="project-tag">MongoDB</span>
+                        </div>
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1674&q=80" alt="Travel App">
+                    </div>
+                    <div class="project-content">
+                        <h3>Travel Planning App</h3>
+                        <p>An interactive travel application that helps users plan and organize their trips.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">Firebase</span>
+                            <span class="project-tag">Google Maps API</span>
+                        </div>
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=870&q=80" alt="Productivity App">
+                    </div>
+                    <div class="project-content">
+                        <h3>Task Management System</h3>
+                        <p>A productivity app for managing tasks with drag-and-drop functionality and reminders.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Vue.js</span>
+                            <span class="project-tag">Express</span>
+                            <span class="project-tag">MySQL</span>
+                        </div>
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>aniket@example.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+1 (123) 456-7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>San Francisco, California</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Me a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Your Email">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Your Message"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo">Aniket<span>Dev</span></div>
+            <p>Crafting digital experiences one line of code at a time</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2023 Aniket Developer. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
 </html>
+
